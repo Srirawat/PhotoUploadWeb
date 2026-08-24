@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    { "path": "/api/sync/trigger", "schedule": "0 20 * * *" },
+    { "path": "/api/jobs/process", "schedule": "0 21 * * *" }
+  ],
+  "functions": {
+    "src/app/api/jobs/process/route.ts": { "maxDuration": 60 },
+    "src/app/api/img/[photoId]/route.ts": { "maxDuration": 60 }
+  }
+}
