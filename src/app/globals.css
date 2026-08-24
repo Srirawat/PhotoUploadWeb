@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 250 250 249;
+  --surface: 255 255 255;
+  --border: 231 229 228;
+  --fg: 28 25 23;
+  --muted: 120 113 108;
+  --accent: 13 148 136;
+  --accent-fg: 255 255 255;
+  --danger: 220 38 38;
+  --ok: 22 163 74;
+  --font-sans: 'Noto Sans Thai', 'Inter';
+}
+
+.dark {
+  --bg: 12 12 14;
+  --surface: 24 24 27;
+  --border: 45 45 50;
+  --fg: 245 245 244;
+  --muted: 161 161 170;
+  --accent: 45 212 191;
+  --accent-fg: 8 20 20;
+  --danger: 248 113 113;
+  --ok: 74 222 128;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg: 12 12 14;
+    --surface: 24 24 27;
+    --border: 45 45 50;
+    --fg: 245 245 244;
+    --muted: 161 161 170;
+    --accent: 45 212 191;
+    --accent-fg: 8 20 20;
+    --danger: 248 113 113;
+    --ok: 74 222 128;
+  }
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  -webkit-font-smoothing: antialiased;
+}
+
+/* placeholder แบบ blurhash ระหว่างรอรูปจริง (§10.1) */
+.blur-placeholder {
+  background-size: cover;
+  background-position: center;
+  filter: blur(0px);
+}
+
+.photo-tile img {
+  border-radius: 0.5rem;
+  display: block;
+}
+
+/* MapLibre ต้องการ container ที่มีความสูงชัดเจน */
+.maplibregl-map {
+  border-radius: 0.75rem;
+}
+
+@keyframes shimmer {
+  0% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+  100% { opacity: 0.45; }
+}
+.shimmer { animation: shimmer 1.6s ease-in-out infinite; }
